@@ -65,11 +65,14 @@ ingredientGroups:
         name: pasta water
         note: ''
 steps:
-  - Put the rice, water and salt in a small pot. Sit the tomato in the middle, cut side up.
-  - Bring to a boil, cover, and cook on the lowest heat for 18 minutes.
-  - Turn off the heat and rest, covered, for 5 minutes.
-  - Add the butter, then crush the tomato into the rice with a spoon and stir. Finish with pepper.
-notes: A fried egg on top makes it dinner.
+  - Boil the pasta in well-salted water until al dente. Save about 1 cup of the pasta water, then drain.
+  - While the pasta cooks, brown the minced beef in a pan with salt, pepper and paprika. Set aside.
+  - Warm the olive oil in a saucepan over medium heat. Add the garlic and tomato paste and cook for 4–5 minutes, stirring, until the paste turns from bright red to a darker brick red.
+  - Stir in the cream and simmer for 2–3 minutes.
+  - Season with the red pepper flakes, dried basil, salt and pepper.
+  - Stir in the parmesan, mozzarella, butter and the pasta water until smooth and creamy. Add a splash more pasta water only if it's too thick.
+  - Add the beef and the pasta and toss until everything is coated. Top with extra parmesan.
+notes: Rigatoni or penne hold the sauce best. Grate the parmesan fresh so it melts smoothly.
 date: 2026-11-18
 draft: false
 ---
