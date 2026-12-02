@@ -9,23 +9,53 @@ photoAlt: ''
 prepMinutes: null
 servings: 4
 ingredientGroups:
-  - heading: ''
+  - heading: Beef
     items:
       - quantity: '250'
-        unit: ''
-        name: Beef Cubes
+        unit: pack
+        name: Beef Cubes/ ribs
         note: ''
       - quantity: ''
         unit: ''
-        name: Butter
+        name: onion powder
         note: ''
       - quantity: ''
         unit: ''
-        name: Honey
+        name: smoked paprika
         note: ''
       - quantity: ''
         unit: ''
-        name: garlic
+        name: salt and pepper
+        note: ''
+      - quantity: ''
+        unit: ''
+        name: oil
+        note: ''
+  - heading: Sauce
+    items:
+      - quantity: ''
+        unit: ''
+        name: butter
+        note: ''
+      - quantity: ''
+        unit: ''
+        name: minced garlic
+        note: ''
+      - quantity: ''
+        unit: ''
+        name: paprika
+        note: ''
+      - quantity: ''
+        unit: ''
+        name: onion powder
+        note: ''
+      - quantity: ''
+        unit: ''
+        name: lemon/ lime
+        note: ''
+      - quantity: ''
+        unit: ''
+        name: honey
         note: ''
 steps: []
 restMinutes: null
