@@ -233,12 +233,6 @@ const count = recipes.length;
     apply();
   });
 
-  // Header search icon: focus the field instead of jumping.
-  document.querySelector('[data-header-search]')?.addEventListener('click', (e) => {
-    e.preventDefault();
-    input.scrollIntoView({ block: 'center' });
-    input.focus();
-  });
   if (location.hash === '#search') input.focus();
 
   apply();

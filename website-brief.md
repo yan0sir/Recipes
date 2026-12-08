@@ -56,8 +56,8 @@ Flat colours only: no gradients, no shadows. Colour marks *where you are*: the a
 | `--aubergine-80` | `#4A2D4E` | Placeholder tile variant |
 | `--lime` | `#E14905` | Orange accent: home page background, step numbers, active chip text, notes rule (name kept from v1) |
 | `--band-bg` | `#ECD8EB` | Header/footer band (pale lilac), dark text |
-| `--lime-soft` | `#ECD8EB` | Checked-off row tint, placeholder tile fill |
-| `--paper` | `#E1D8BC` | Recipe page background (warm beige) |
+| `--lime-soft` | `#F6C7B1` | Checked-off row tint, placeholder tile fill (light orange) |
+| `--paper` | `#ECD8EB` | Background of every page (pale lilac) |
 | `--ink` | `#1C1220` | Body text on paper |
 | `--ink-muted` | `#5C4F5B` | Meta labels, secondary text |
 | `--line` | `rgba(59,31,58,0.25)` | Hairline grid dividers, rules |
@@ -109,7 +109,7 @@ Line icons, 1.5px stroke, ink/aubergine (e.g. Lucide): search, clock, users, min
 
 | Component | Description |
 |---|---|
-| **Header band** | Aubergine, ~56px. Left: site name in Inter Tight (lime). Right: search icon (opens search). Sticky on recipe page. |
+| **Header band** | Removed 2026-12-08 (repeated the page title). Recipe pages get an "← All recipes" pill over the hero instead. |
 | **Footer band** | Aubergine, thin. Site name + year only. |
 | **Filter chips** | Pills, aubergine outline on lime; active = solid aubergine with lime text. "All" first. Horizontally scrollable on mobile. |
 | **Search field** | Full-width in the lime area under the title; filters the grid instantly as you type (titles, taglines, ingredients). Clear (x) button. |
@@ -217,4 +217,4 @@ Contact, newsletter, About, comments, ratings, social sharing, user accounts, un
 
 ## 8. Open items
 
-- None. Site name: **Ray's Recipes**. Palette updated 2026-11-23: orange `#E14905`, lilac `#ECD8EB`, beige `#E1D8BC`. Favicon: `public/favicon.png` (pot icon).
+- None. Site name: **Ray's Recipes**. Palette updated 2026-12-08: lilac `#ECD8EB` backgrounds, orange `#E14905` accents. No top navbar. Favicon: `public/favicon.png` (pot icon).

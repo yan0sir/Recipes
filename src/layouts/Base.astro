@@ -3,7 +3,6 @@ import '@fontsource-variable/inter-tight/wght.css';
 import '@fontsource/google-sans/400.css';
 import '@fontsource/google-sans/500.css';
 import '../styles/global.css';
-import Icon from '../components/Icon.astro';
 
 interface Props {
   title?: string;
@@ -29,12 +28,6 @@ const year = new Date().getFullYear();
   </head>
   <body class={`bg-${bg}`}>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="band site-header">
-      <a class="wordmark" href="/">Ray's Recipes</a>
-      <a class="header-search" href="/#search" data-header-search>
-        <Icon name="search" label="Search recipes" />
-      </a>
-    </header>
     <main id="main">
       <slot />
     </main>
@@ -49,18 +42,11 @@ const year = new Date().getFullYear();
   .band {
     background: var(--band-bg);
     color: var(--band-fg);
-    border-bottom: 1px solid var(--line);
+    border-top: 1px solid var(--line);
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0 var(--gutter);
-  }
-
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    height: var(--header-h);
   }
 
   .wordmark {
@@ -76,22 +62,9 @@ const year = new Date().getFullYear();
     font-size: 0.875rem;
   }
 
-  .header-search {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    margin-right: -10px;
-    color: var(--band-fg);
-  }
-
   .site-footer {
     min-height: 64px;
     font-size: var(--fs-small);
-  }
-
-  :global(body.cook-mode) .site-header {
-    display: none;
   }
 
   @media print {
