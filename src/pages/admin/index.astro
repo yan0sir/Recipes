@@ -1,5 +1,11 @@
 ---
 // Sveltia CMS. Config lives in public/admin/config.yml.
+// The styles below re-theme the editor to match the site: lilac surfaces, orange accent,
+// near-black ink, Google Sans. They override Sveltia UI's own CSS variables and apply to
+// both its light and dark modes, so the editor always looks on-brand.
+import '@fontsource/google-sans/400.css';
+import '@fontsource/google-sans/500.css';
+import '@fontsource-variable/inter-tight/wght.css';
 ---
 
 <!doctype html>
@@ -8,7 +14,83 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Ray's Recipes · Admin</title>
+    <meta name="theme-color" content="#ecd8eb" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <title>Ray's Recipes · Editor</title>
+    <style is:global>
+      /* Higher specificity than Sveltia's :root[data-theme="light|dark"] blocks. */
+      html:root[data-theme] {
+        color-scheme: light;
+
+        --sui-base-hue: 303;
+        --sui-font-family-default: 'Google Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+        /* Ink (#140a16) down to muted plum greys */
+        --sui-foreground-color-1-hsl: 290 38% 6%;
+        --sui-foreground-color-2-hsl: 295 18% 22%;
+        --sui-foreground-color-3-hsl: 298 12% 30%;
+        --sui-foreground-color-4-hsl: 300 10% 36%;
+        --sui-foreground-color-5-hsl: 300 10% 52%;
+
+        /* Surfaces: near-white inputs, lilac (#ecd8eb) page */
+        --sui-background-color-1-hsl: 300 45% 99%;
+        --sui-background-color-2-hsl: 303 45% 96%;
+        --sui-background-color-3-hsl: 303 44% 92%;
+        --sui-background-color-4-hsl: 303 44% 89%;
+        --sui-background-color-5-hsl: 303 32% 81%;
+
+        --sui-border-color-1-hsl: 300 14% 50%;
+        --sui-border-color-2-hsl: 303 20% 70%;
+        --sui-border-color-3-hsl: 303 26% 82%;
+        --sui-shadow-color: 290 40% 10%;
+
+        /* Orange accent (#e14905 family), darkened where it carries text for 4.5:1 */
+        --sui-primary-accent-color-text: hsl(19 96% 34%);
+        --sui-primary-accent-color-light: hsl(19 96% 45%);
+        --sui-primary-accent-color: hsl(19 96% 40%);
+        --sui-primary-accent-color-dark: hsl(19 96% 33%);
+        --sui-primary-accent-color-inverted: hsl(0 0% 100%);
+        --sui-primary-accent-color-translucent: hsl(19 96% 45% / 60%);
+        --sui-primary-accent-color-translucent-light: hsl(19 96% 45% / 35%);
+
+        --sui-info-color-hue: 303;
+        --sui-alert-foreground-color-saturation: 85%;
+        --sui-alert-foreground-color-lightness: 25%;
+        --sui-alert-background-color-saturation: 65%;
+        --sui-alert-background-color-lightness: 92%;
+        --sui-alert-border-color-saturation: 48%;
+        --sui-alert-border-color-lightness: 68%;
+        --sui-error-border-color-lightness: 55%;
+      }
+
+      /* Headings in the site's display face */
+      h1,
+      h2,
+      h3,
+      [role='heading'] {
+        font-family: 'Inter Tight Variable', 'Inter Tight', var(--sui-font-family-default);
+        letter-spacing: -0.01em;
+      }
+
+      /* The pot logo is a small pixel image: keep it crisp when scaled up */
+      img[src$='favicon.png'] {
+        image-rendering: pixelated;
+      }
+
+      /* Clear keyboard focus everywhere */
+      :focus-visible {
+        outline-color: hsl(19 96% 40%) !important;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
   </head>
   <body>
     <script is:inline src="https://unpkg.com/@sveltia/cms@0.258.1/dist/sveltia-cms.js"></script>

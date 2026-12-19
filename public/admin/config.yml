@@ -3,10 +3,15 @@
 # Recipe photos go to src/assets/recipes (set per collection below); the global folder is a fallback.
 # Online: open /admin/ on the live site and choose "Sign In Using Access Token" with a GitHub
 # fine-grained token (Contents: read & write on yan0sir/Recipes only). See implementation-plan.md Phase 6.
+# The editor's look (colours, fonts) lives in src/pages/admin/index.astro.
 backend:
   name: github
   repo: yan0sir/Recipes
   branch: main
+
+app_title: Ray's Recipes · Editor
+logo:
+  src: /favicon.png
 
 site_url: https://ray-recipes.vercel.app
 display_url: https://ray-recipes.vercel.app
@@ -18,20 +23,33 @@ collections:
   - name: recipes
     label: Recipes
     label_singular: Recipe
+    description: Everything on the site. Click a recipe to edit it, or New Recipe to add one.
+    icon: restaurant
     folder: src/content/recipes
     create: true
     slug: '{{slug}}'
     identifier_field: title
-    summary: '{{title}} · {{category}}'
+    summary: '{{title}} · {{tagline}}'
+    thumbnail: photo
     sortable_fields: [title, date, category]
+    view_filters:
+      - { label: Savory, field: category, pattern: savory }
+      - { label: Sweet, field: category, pattern: sweet }
+      - { label: Drink, field: category, pattern: drink }
+      - { label: Drafts, field: draft, pattern: true }
+    view_groups:
+      - { label: Category, field: category }
+    editor:
+      preview: false
     media_folder: ../../assets/recipes
     public_folder: ../../assets/recipes
     fields:
-      - { name: title, label: Title, widget: string }
+      # 1. The basics: what it is
+      - { name: title, label: Title, widget: string, hint: 'e.g. Beef Pasta' }
       - name: tagline
         label: Tagline
         widget: string
-        hint: One line, 70 characters max. No backstory.
+        hint: One short line under the title, 70 characters max. No backstory.
         pattern: ['^.{1,70}$', 'Keep it to 70 characters']
       - name: category
         label: Category
@@ -40,42 +58,54 @@ collections:
           - { label: Savory, value: savory }
           - { label: Sweet, value: sweet }
           - { label: Drink, value: drink }
-      - { name: photo, label: Photo, widget: image, required: false }
-      - { name: sourceUrl, label: Original link, widget: string, required: false, hint: 'TikTok, YouTube, a blog… where the recipe came from.', pattern: ['^https?://', 'Must start with http:// or https://'] }
-      - { name: sourceLabel, label: Link label, widget: string, required: false, hint: 'Optional. Leave blank to show the site name (TikTok, YouTube, nytimes.com…).' }
-      - { name: photoAlt, label: Photo description, widget: string, required: false, hint: What's in the photo, for screen readers. }
-      - { name: prepMinutes, label: Prep time (minutes), widget: number, value_type: int, required: false, min: 0 }
-      - { name: servings, label: Servings, widget: number, value_type: int, default: 2, min: 1 }
+      - { name: servings, label: Servings, widget: number, value_type: int, default: 2, min: 1, after_input: people, hint: 'The servings scaler on the page starts from this number.' }
+      - { name: photo, label: Photo, widget: image, required: false, hint: 'Optional. Without one, the page shows a coloured tile with the first letter.' }
+      - { name: photoAlt, label: Photo description, widget: string, required: false, hint: "What's in the photo, for screen readers." }
+
+      # 2. What you need
       - name: ingredientGroups
         label: Ingredients
         label_singular: Ingredient group
         widget: list
         min: 1
-        hint: One group is fine. Add more for parts like "For the sauce".
+        collapsed: false
+        hint: One group is fine. Add more for parts like "For the sauce" or "Toppings".
         summary: '{{fields.heading}}'
         fields:
-          - { name: heading, label: Group heading (optional), widget: string, required: false }
+          - { name: heading, label: Group heading, widget: string, required: false, hint: 'Optional, e.g. "Sauce". Leave blank if there is only one group.' }
           - name: items
-            label: Items
+            label: Ingredients in this group
             label_singular: Ingredient
             widget: list
             min: 1
+            collapsed: auto
             summary: '{{fields.quantity}} {{fields.unit}} {{fields.name}}'
             fields:
-              - { name: quantity, label: Quantity, widget: string, required: false, hint: '2, 1/2, 1 1/2 or 1-2. Leave blank for "to taste".' }
-              - { name: unit, label: Unit, widget: string, required: false, hint: 'g, cup, tbsp, packet…' }
+              - { name: quantity, label: Amount, widget: string, required: false, hint: '2, 1/2, 1 1/2 or 1-2. Leave blank for "to taste".' }
+              - { name: unit, label: Unit, widget: string, required: false, hint: 'g, cup, tbsp, cloves…' }
               - { name: name, label: Ingredient, widget: string }
-              - { name: note, label: Note, widget: string, required: false, hint: 'diced, optional…' }
+              - { name: note, label: Note, widget: string, required: false, hint: 'diced, optional, for boiling…' }
+
+      # 3. How to make it
       - name: steps
-        label: Method (optional)
+        label: Method
         label_singular: Step
         widget: list
         required: false
+        collapsed: auto
+        hint: Optional. One step per box, in order. Keep each step short.
         field: { name: step, label: Step, widget: text }
-      - { name: restMinutes, label: Rest time (minutes), widget: number, value_type: int, required: false, min: 0, hint: 'Resting, rising, marinating, chilling…' }
-      - { name: restNotes, label: Rest time instructions, widget: text, required: false, hint: 'Shown as its own section after Method, e.g. "Cover and let rise somewhere warm."' }
-      - { name: cookMinutes, label: Cook time (minutes), widget: number, value_type: int, required: false, min: 0 }
-      - { name: cookNotes, label: Cook time instructions, widget: text, required: false, hint: 'Shown as its own section after Method, e.g. "Bake at 180°C until golden."' }
-      - { name: notes, label: Notes, widget: text, required: false, hint: Tips, swaps, storage. Short. }
-      - { name: date, label: Date added, widget: datetime, time_format: false, format: 'YYYY-MM-DD', default: '{{now}}' }
-      - { name: draft, label: Draft (hide from site), widget: boolean, default: false, required: false }
+
+      # 4. Times
+      - { name: prepMinutes, label: Prep time, widget: number, value_type: int, required: false, min: 0, after_input: minutes }
+      - { name: restMinutes, label: Rest time, widget: number, value_type: int, required: false, min: 0, after_input: minutes, hint: 'Resting, rising, marinating, chilling…' }
+      - { name: restNotes, label: Rest time instructions, widget: text, required: false, hint: 'Optional. Shown as its own section after Method, e.g. "Cover and let rise somewhere warm."' }
+      - { name: cookMinutes, label: Cook time, widget: number, value_type: int, required: false, min: 0, after_input: minutes }
+      - { name: cookNotes, label: Cook time instructions, widget: text, required: false, hint: 'Optional. Shown as its own section after Method, e.g. "Bake at 180°C until golden."' }
+
+      # 5. Extras
+      - { name: notes, label: Notes, widget: text, required: false, hint: 'Optional. Tips, swaps, storage. Short.' }
+      - { name: sourceUrl, label: Original recipe link, widget: string, required: false, hint: 'Optional. TikTok, YouTube, a blog… Shown as a button at the top of the recipe.', pattern: ['^https?://', 'Must start with http:// or https://'] }
+      - { name: sourceLabel, label: Link button text, widget: string, required: false, hint: 'Optional. Leave blank to show the site name (TikTok, YouTube, nytimes.com…).' }
+      - { name: date, label: Date added, widget: datetime, time_format: false, format: 'YYYY-MM-DD', default: '{{now}}', hint: 'Newest recipes show first on the home page.' }
+      - { name: draft, label: Hide from the site (draft), widget: boolean, default: false, required: false }
