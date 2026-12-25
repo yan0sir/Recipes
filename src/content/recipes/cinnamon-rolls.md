@@ -7,15 +7,16 @@ sourceUrl: https://moribyan.com/cinnabon-copycat-cinnamon-rolls/
 sourceLabel: ''
 photoAlt: ''
 prepMinutes: 30
-cookMinutes: 20
-servings: 9
+restMinutes: 90
+cookMinutes: 22
+servings: 12
 ingredientGroups:
   - heading: Dough
     items:
       - quantity: 4 1/4
         unit: cup
         name: flour
-        note: ''
+        note: all-purpose, plus extra if sticky
       - quantity: '1'
         unit: cup
         name: warm milk
@@ -75,10 +76,26 @@ ingredientGroups:
       - quantity: '1'
         unit: tbsp
         name: heavy cream
-        note: ''
+        note: optional, to thin it
+  - heading: For the pan
+    items:
+      - quantity: 1/4
+        unit: cup
+        name: heavy cream
+        note: poured around the rolls before baking
 steps:
-  - 9 x 13 pan
-notes: ''
+  - Warm the milk to 40–43°C (105–110°F), pour into a large bowl and sprinkle the yeast on top. Cover and leave 10 minutes until foamy. Instant yeast can skip the wait.
+  - Whisk in the eggs, melted butter and white sugar until smooth.
+  - Add the flour and salt, bring together, then knead with a dough hook about 6 minutes until soft, smooth and stretchy. It should stick to the bowl a little. Too sticky, add a tablespoon of flour; too dry, a tablespoon of milk.
+  - Move to a greased bowl, cover and leave somewhere warm until doubled, about 1 hour.
+  - Mix the brown sugar and cinnamon. On a floured surface, roll the dough into a rectangle of about 35 x 60 cm (14 x 24 in).
+  - Spread the soft butter over the dough, scatter on the cinnamon sugar and press it down firmly.
+  - Roll up tightly into a log and cut into 12 slices, 2.5–4 cm (1–1 1/2 in) thick. Place in a greased 9 x 13 in (23 x 33 cm) pan.
+  - Cover and let rise again for 30–40 minutes. Meanwhile, heat the oven to 190°C (375°F).
+  - Pour the 1/4 cup heavy cream around the rolls and bake 21–22 minutes, until golden.
+  - While they bake, beat all the frosting ingredients until creamy and fluffy.
+  - Cool 5–10 minutes, then frost and serve warm.
+notes: Milk that's too hot kills the yeast. The cream cheese and butter for the frosting must be at room temperature or it turns lumpy. For a milder cinnamon flavour, use 2 tbsp. The frosting makes a little extra.
 date: 2026-11-23
 draft: false
 ---
